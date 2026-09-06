@@ -1,53 +1,20 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://miguelacm.es/tools/json-formatter";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://miguelacm.es/tools/json-formatter";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "JSON Formatter & Validator — Free Online Tool",
-    template: "%s | JSON Formatter",
-  },
-  description:
-    "Format, validate and minify JSON instantly. Errors with exact line and column. Interactive tree view, sort keys, download. No sign-up, no ads, 100% in the browser.",
-  keywords: [
-    "json formatter",
-    "json validator",
-    "format json online",
-    "json beautifier",
-    "json minifier",
-    "json parser online",
-    "validar json",
-    "formatear json",
-    "json online gratis",
-    "json tree view",
-  ],
+  title: { default: "JSON Formatter — Free Online Tool", template: "%s | JSON Formatter" },
+  description: "Format, validate and minify JSON. Errors with exact line, tree view, sort keys.",
   authors: [{ name: "Miguel Ángel Colorado Marin", url: "https://miguelacm.es" }],
   creator: "Miguel Ángel Colorado Marin",
-  openGraph: {
-    title: "JSON Formatter & Validator — Free Online Tool",
-    description:
-      "Format, validate and minify JSON. Tree view, sort keys, download. No sign-up. By MACM.",
-    url: SITE_URL,
-    siteName: "JSON Formatter — MACM",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "JSON Formatter & Validator — Free Online Tool",
-    description: "Format, validate and minify JSON instantly. No sign-up. By MACM · miguelacm.es",
-  },
+  openGraph: { title: "JSON Formatter — Free Online Tool", description: "Format, validate and minify JSON. Errors with exact line, tree view, sort keys.", url: SITE_URL, siteName: "JSON Formatter — MACM", type: "website" },
+  twitter: { card: "summary_large_image", title: "JSON Formatter — Free Online Tool", description: "Format, validate and minify JSON. Errors with exact line, tree view, sort keys." },
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
@@ -59,23 +26,9 @@ export default function RootLayout({
         {children}
         <footer className="pb-8 text-center text-xs text-text-muted/40">
           ⚡ by{" "}
-          <a
-            href="https://miguelacm.es"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-text-muted/60 transition-colors hover:text-text-muted underline-offset-2 hover:underline"
-          >
-            MACM · miguelacm.es
-          </a>
+          <a href="https://miguelacm.es" target="_blank" rel="noopener noreferrer" className="text-text-muted/60 transition-colors hover:text-text-muted underline-offset-2 hover:underline">MACM · miguelacm.es</a>
           {" · "}
-          <a
-            href="https://github.com/m-a-c-m/JsonFormatter"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-text-muted/60 transition-colors hover:text-text-muted underline-offset-2 hover:underline"
-          >
-            Open source
-          </a>
+          <a href="https://github.com/m-a-c-m/JsonFormatter" target="_blank" rel="noopener noreferrer" className="text-text-muted/60 transition-colors hover:text-text-muted underline-offset-2 hover:underline">Open source</a>
         </footer>
       </body>
     </html>
